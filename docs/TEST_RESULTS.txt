@@ -1,0 +1,42 @@
+Проверка на Python 3.12, Linux.
+Команда: sh run.sh test
+
+test_invalid_bytes (test_codec.CodecTests.test_invalid_bytes)
+Неизвестные коды, усечение и резервные биты запрещены. ... ok
+test_maximum_fields (test_codec.CodecTests.test_maximum_fields)
+Крайние значения сохраняются при кодировании. ... ok
+test_reference_bytes (test_codec.CodecTests.test_reference_bytes)
+Все четыре образца совпадают побайтово. ... ok
+test_cli_error (test_integration.IntegrationTests.test_cli_error)
+Ошибочный путь приводит к понятной диагностике. ... ok
+test_cli_pipeline (test_integration.IntegrationTests.test_cli_pipeline)
+Ассемблер и интерпретатор работают отдельными процессами. ... ok
+test_invalid_dump (test_integration.IntegrationTests.test_invalid_dump)
+Неверные границы дампа отклоняются. ... ok
+test_vectors (test_integration.IntegrationTests.test_vectors)
+Все примеры длины 7 дают ожидаемые результаты. ... ok
+test_comments_and_numbers (test_parser.ParserTests.test_comments_and_numbers)
+Комментарии и различные основания поддерживаются. ... ok
+test_fields (test_parser.ParserTests.test_fields)
+Поля совпадают с заданием. ... ok
+test_invalid_input (test_parser.ParserTests.test_invalid_input)
+Неверные команды и поля отклоняются с номером строки. ... ok
+test_invalid_destination (test_shift.ShiftTests.test_invalid_destination)
+Адрес результата проверяется после разыменования. ... ok
+test_shift_cases (test_shift.ShiftTests.test_shift_cases)
+Сдвиг без знакового расширения и большие счетчики. ... ok
+test_copy (test_vm.MemoryTests.test_copy)
+Массив копируется через READ и WRITE со смещением. ... ok
+test_empty_program (test_vm.MemoryTests.test_empty_program)
+Пустая программа корректно завершается. ... ok
+test_invalid_code (test_vm.MemoryTests.test_invalid_code)
+Неизвестный и усеченный код не исполняется. ... ok
+test_invalid_pointer (test_vm.MemoryTests.test_invalid_pointer)
+Косвенная запись за границу памяти отвергается. ... ok
+test_unified_memory (test_vm.MemoryTests.test_unified_memory)
+Изменение будущего байта команды влияет на выполнение. ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.109s
+
+OK
