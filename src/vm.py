@@ -1,6 +1,6 @@
 """Интерпретатор с общей памятью команд и данных."""
 from .codec import decode, instruction_name
-from .isa import MEMORY_SIZE, OPCODE_BITS, SPECS, WORD_MAX
+from .isa import MEMORY_SIZE, OPCODE_BITS, SPECS, WORD_BITS, WORD_MAX
 
 
 class VirtualMachine:
@@ -57,8 +57,15 @@ class VirtualMachine:
         elif command.name == 'WRITE':
             offset, pointer, source = args
             self.write(self.read(pointer) + offset, self.read(source))
-        else:
-            raise ValueError('Команда АЛУ пока не реализована')
+        elif command.name == 'SHR':
+            self.shift_right(*args)
+
+    def shift_right(self, count_address, value_address, pointer_address):
+        """Выполняет M[M[D]] = M[C] >> M[B] с заполнением нулями."""
+        count = self.read(count_address)
+        value = self.read(value_address)
+        result = 0 if count >= WORD_BITS else value >> count
+        self.write(self.read(pointer_address), result)
 
     def run(self):
         """Исполняет команды последовательно до конца загруженного кода."""
