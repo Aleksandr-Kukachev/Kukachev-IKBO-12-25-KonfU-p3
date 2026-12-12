@@ -6,7 +6,7 @@ from . import assembler, demo, interpreter
 
 def main():
     """Выбирает ассемблер, интерпретатор, демонстрацию или тесты."""
-    if len(sys.argv) < 2:
+    if not sys.argv[1:]:
         print('Использование: run.sh {asm|vm|demo|test} [аргументы]')
         return 2
     command = sys.argv.pop(1)

@@ -4,7 +4,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as et
 from src.demo import EXPECTED
 from src.interpreter import dump_memory
 from test_vm import ROOT, machine
@@ -31,7 +31,7 @@ class IntegrationTests(unittest.TestCase):
                          '--test', '--ir')
             self.run_cli('src.interpreter', binary, dump,
                          '--start', '1200', '--end', '1206')
-            cells = ET.parse(dump).getroot().findall('cell')
+            cells = et.parse(dump).getroot().findall('cell')
             self.assertEqual([int(c.text) for c in cells],
                              EXPECTED['vector1'])
             self.assertEqual(cells[0].get('address'), '1200')

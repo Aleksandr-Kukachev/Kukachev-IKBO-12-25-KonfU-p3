@@ -1,7 +1,7 @@
 """CLI интерпретатора и экспорт памяти в XML."""
 import argparse
 from pathlib import Path
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as et
 from .isa import MEMORY_SIZE
 from .vm import VirtualMachine
 
@@ -12,13 +12,13 @@ def dump_memory(vm, output, start, end):
     vm.check_address(end)
     if start > end:
         raise ValueError('Начало диапазона больше конца')
-    root = ET.Element('memory', start=str(start), end=str(end))
+    root = et.Element('memory', start=str(start), end=str(end))
     for address in range(start, end + 1):
-        cell = ET.SubElement(root, 'cell', address=str(address))
+        cell = et.SubElement(root, 'cell', address=str(address))
         cell.text = str(vm.read(address))
-    ET.indent(root, space='  ')
+    et.indent(root, space='  ')
     output.parent.mkdir(parents=True, exist_ok=True)
-    ET.ElementTree(root).write(output, encoding='utf-8',
+    et.ElementTree(root).write(output, encoding='utf-8',
                                xml_declaration=True)
 
 
